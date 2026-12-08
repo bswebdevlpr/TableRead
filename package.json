@@ -11,6 +11,7 @@
     "checks": "node --no-warnings src/checks-only.ts",
     "report": "node --no-warnings src/report.ts",
     "extract": "node --no-warnings src/extract-source.ts",
-    "test": "node --no-warnings --test test/checks.test.ts"
+    "test": "node --no-warnings --test test/checks.test.ts",
+    "whatif": "node --no-warnings src/whatif-format.ts"
   }
 }
