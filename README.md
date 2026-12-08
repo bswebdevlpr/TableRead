@@ -36,7 +36,7 @@ cp .env.example .env            # OPENROUTER_API_KEY 를 채운다
 npm test                        # 코드 검사 단위 사례 (키 불필요)
 npm run checks -- data/scripts/dev-2.md          # 코드 검사만 (키 불필요)
 npm run judge  -- data/scripts/dev-2.md --runs 1 # 판정 → results/<runId>/<slot>-<n>.json
-npm run report -- results/<runId>                 # 본인 라벨과 대조 → docs/validation-table-val.md
+npm run report -- results/<runId>                 # 본인 라벨과 대조 → docs/validation-table-<label>.md
 ```
 
 원문은 저작권 때문에 저장소에 없다 (`data/private/`, gitignore). 링크는 각 대본 파일 머리에 있다. 판정을 직접 돌리려면 링크의 글을 `data/private/<slot>.html` 로 저장하고 `npm run extract` 로 본문 txt를 만든다. 비용 상한은 `MAX_USD`(기본 5달러)이고 실패한 호출까지 `results/ledger.jsonl` 에 센다.
@@ -105,7 +105,7 @@ v1 불일치를 보고 가치 전달 규칙, 명제 규칙, 흐름 ③, 숫자 �
 - 렌더는 판정기가 두 대본 모두 보류했다. 사유는 둘 다 형식 결함(19.1초, 19.7초)이다. 나는 둘 다 통과로 판단했다
 - **강등 조건 c가 다시 해당한다. v2도 참고용이다**
 
-v1과 갈리는 자리가 다르다. v1은 항목에서 갈렸고, v2는 항목이 전부 맞고 렌더 규칙 하나에서 갈렸다. 형식 결함이면 보류한다는 규칙(D-013)은 내가 정했다. 그런데 형식 결함 4건 중 3건에서 나는 「렌더를 막을 만큼 심각하지 않다」고 판단했고, 1건은 보류로 판단했다. 「심각함」의 기준은 없다. 고쳐야 할 쪽은 판정기가 아니라 이 규칙과 내 판단 사이의 선이다.
+v1과 갈리는 자리가 다르다. v1은 항목에서 갈렸고, v2는 항목이 전부 맞고 렌더 규칙 하나에서 갈렸다. 형식 결함이면 보류한다는 규칙(D-013)은 내가 정했다. 그런데 형식 결함 4건 중 3건에서 나는 「렌더를 막을 만큼 심각하지 않다」고 판단했고, 1건은 보류로 판단했다. 「심각함」의 기준은 없다. 형식을 렌더 문턱에 둘지 품질 등급으로 내릴지는 [남은 일](docs/remaining.md)에 남겼다.
 
 v2 첫 실행에서 v2-inform의 선이 0/3이었다. 판정기 문제가 아니었다. 노컷뉴스는 본문을 `<br>`로 나누는데 원문 추출이 `<p>`만 뽑아, 판정기는 제목과 요약만 보고 판정했다. 추출을 고쳐 다시 돌렸고 첫 실행 결과도 지우지 않았다 ([validation.md](docs/validation.md)).
 
