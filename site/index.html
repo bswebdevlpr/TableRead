@@ -56,6 +56,7 @@ ul{margin:0;padding-left:18px}
 .sc .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .sc .slot{font-weight:800;font-family:"Figtree",sans-serif}
 .sc .src{color:var(--mute);font-size:13px;margin:2px 0 10px}
+a{color:var(--blue);text-underline-offset:3px}
 .sc .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:14px;margin:4px 0}
 .sc .row b{color:var(--mute);font-weight:600}
 .dots{display:inline-flex;gap:3px;vertical-align:middle}
@@ -85,7 +86,7 @@ th{font-weight:600;color:var(--mute);white-space:nowrap}
 <h2>판정기가 잡는 문장</h2>
 <div class="case">
  <div class="card"><h3>대본 · 갤럭시 S26 FE 출시 기사 · 장면 3</h3><div class="big" id="caseScript"></div></div>
- <div class="card"><h3>원문 근거 구절</h3><div class="big" id="caseQuote"></div></div>
+ <div class="card"><h3>원문 근거 구절 · <a href="https://www.wikitree.co.kr/articles/1157095">원문 보기</a></h3><div class="big" id="caseQuote"></div></div>
 </div>
 <div class="card" style="margin-top:14px"><h3>판정기 판단 (3회 동일)</h3><p id="caseReason" style="max-width:none"></p>
  <div class="verdict"><span>선</span><span class="tag t-위반">위반</span><span>→ 렌더</span><span class="tag t-보류">보류</span><span class="mute">본인 라벨(판정 전 작성)도 같은 문장 위반</span></div></div>
@@ -131,7 +132,7 @@ th{font-weight:600;color:var(--mute);white-space:nowrap}
 <script>
 {
 const ITEMS=["선","가치 전달","행동 유발","훅","흐름","형식"];
-const SRC={"val-inform":"정부 직장인 월급 통계","val-persuade":"프리메라 × 포켓몬 기획세트","val-entertain":"세계 미스터리 사건","val-mixed":"갤럭시 S26 FE 출시","v2-inform":"12월 소비자물가","v2-persuade":"산리오 협업 기획상품"};
+const SRC={"val-inform":["위키트리 · 정부 직장인 월급 통계","https://www.wikitree.co.kr/articles/1169547"],"val-persuade":["아모레퍼시픽 · 프리메라 × 포켓몬 기획세트","https://www.apgroup.com/int/ko/news/2026-04-30-1.html"],"val-entertain":["티스토리 · 세계 미스터리 사건","https://electriccarbutler.tistory.com/6"],"val-mixed":["위키트리 · 갤럭시 S26 FE 출시","https://www.wikitree.co.kr/articles/1157095"],"v2-inform":["노컷뉴스 · 12월 소비자물가","https://www.nocutnews.co.kr/news/6449829"],"v2-persuade":["아모레퍼시픽 · 산리오 협업 기획상품","https://www.apgroup.com/int/ko/news/2026-08-28-2.html"]};
 const LENS=[["dev-1",50.6],["dev-2",43.4],["val-inform",21.2],["val-persuade",35.3],["val-entertain",52.1],["val-mixed",43.7],["v2-inform",19.1],["v2-persuade",19.7]];
 const LLMK=[["value_delivery","가치 전달"],["call_to_action","행동 유발"],["hook","훅"],["flow_duplication","흐름 ②"],["flow_role_match","흐름 ③"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -155,7 +156,7 @@ function cards(){
   const jr=maj(sc.runs.map(r=>r.gate.render)),r=sc.runs[0];
   const dots=ITEMS.map(k=>{const m=maj(sc.runs.map(x=>x.gate.items?.[k]));return `<i class="dot${m===sc.label.items[k].v?"":" no"}" title="${esc(k)}: 판정기 ${esc(m)} / 본인 ${esc(sc.label.items[k].v)}"></i>`}).join("");
   const diff=ITEMS.filter(k=>maj(sc.runs.map(x=>x.gate.items?.[k]))!==sc.label.items[k].v);
-  return `<div class="card sc"><div class="top"><span class="slot">${esc(sc.slot)}</span><span class="mute">${esc(set)}</span></div><div class="src">${esc(SRC[sc.slot]||"")}</div>
+  return `<div class="card sc"><div class="top"><span class="slot">${esc(sc.slot)}</span><span class="mute">${esc(set)}</span></div><div class="src">${SRC[sc.slot]?`원문 <a href="${esc(SRC[sc.slot][1])}">${esc(SRC[sc.slot][0])}</a>`:""}</div>
   <div class="row"><b>판정기</b><span>${tag(jr)} <span class="q">${esc((r.gate.hold||[]).join(", ")||"보류 사유 없음")}</span></span></div>
   <div class="row"><b>본인</b><span>${tag(sc.label.render.v)} <span class="q">${esc(sc.label.render.r)}</span></span></div>
   <div class="row"><b>항목</b><span><span class="dots">${dots}</span> <span class="q">${diff.length?"다름: "+esc(diff.join(", ")):"6개 모두 같음"}</span></span></div></div>`}).join("");
@@ -167,7 +168,7 @@ function rows(fn,headers){
   return head+fn(sc,sc.runs[Math.min(run,sc.runs.length-1)])}).join("")}</tbody></table></div>`;
 }
 const VIEWS={
- 1:()=>rows(sc=>sc.scenes.map((x,i)=>`<tr><td>${i?"":esc(sc.slot)}</td><td>${x.i}</td><td>${esc(x.role)}</td><td>${esc(x.sec)}</td><td>${esc(x.text)}</td></tr>`).join(""),["장면","역할","초","내레이션"]),
+ 1:()=>rows(sc=>sc.scenes.map((x,i)=>`<tr><td>${i?"":esc(sc.slot)+(SRC[sc.slot]?` <a class="q" href="${esc(SRC[sc.slot][1])}">원문</a>`:"")}</td><td>${x.i}</td><td>${esc(x.role)}</td><td>${esc(x.sec)}</td><td>${esc(x.text)}</td></tr>`).join(""),["장면","역할","초","내레이션"]),
  2:()=>rows((sc,r)=>`<tr><td>${esc(sc.slot)}</td><td>${tag(r.pre.format.verdict)} ${esc(r.pre.format.seconds)}초</td><td>${r.pre.style.regs.length?tag(r.pre.style.v)+" "+esc(r.pre.style.regs.join(" / ")):tag("적용 안 함")}</td><td>${r.pre.intensity.length?esc(r.pre.intensity.map(f=>`장면${f.scene} 「${f.word}」`).join(", ")):"-"}</td></tr>`,["형식","문체","정도 표현 사전"]),
  3:()=>rows((sc,r)=>r.llm?`<tr><td>${esc(sc.slot)}</td><td>${esc(r.llm.core)}<div class="q">본인 요약: ${esc(sc.label.summary)}</div></td>${LLMK.map(([k])=>`<td>${tag(r.llm.items[k].verdict)}<div class="q">${esc(r.llm.items[k].reason)}</div></td>`).join("")}</tr>`:`<tr><td>${esc(sc.slot)}</td><td colspan="6">${tag("무효")}</td></tr>`,["원문 핵심",...LLMK.map(x=>x[1])]),
  4:()=>rows((sc,r)=>{const bad=r.sent.filter(x=>x.fin!=="통과");return bad.length?bad.map((x,i)=>`<tr class="${x.down?"diff":""}"><td>${i?"":esc(sc.slot)}</td><td>${x.sc}</td><td>${esc(x.llm)} → ${tag(x.fin)}${x.down?`<div class="q">코드가 내림${x.miss.length?": 구절에 없는 숫자 "+esc(x.miss.join(", ")):""}</div>`:""}</td><td>${esc(x.t)}<div class="q">${esc(x.r)}</div></td></tr>`).join(""):`<tr><td>${esc(sc.slot)}</td><td></td><td>${tag("통과")}</td><td class="q">모든 문장 통과</td></tr>`},["장면","모델 → 최종","문장 · 이유"]),
