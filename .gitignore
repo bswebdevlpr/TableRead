@@ -1,0 +1,16 @@
+# 키는 저장소에 들어가지 않는다. .env.example 만 공개한다.
+.env
+.env.*
+!.env.example
+
+node_modules/
+__pycache__/
+.venv/
+.DS_Store
+
+# 외부 글 원문 스냅샷 — 저작권. 링크와 대본만 커밋한다
+data/private/*
+!data/private/.gitkeep
+
+# 과제 맥락 · 준비 메모 — 비공개
+NOTES.md
