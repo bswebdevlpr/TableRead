@@ -120,6 +120,9 @@ for (const s of scripts) {
 }
 const tot = scripts.flatMap((s) => s.items);
 lines.push(``, `항목 판정 합계: 본인 라벨과 같음 ${tot.reduce((a, i) => a + i.agree, 0)} / ${tot.reduce((a, i) => a + i.n, 0)} (대본 ${scripts.length}개 × 항목 ${ITEMS.length}개 × ${scripts[0]?.runs}회)`);
+// 3회 반복은 독립 표본이 아니다. 대본 × 항목 단위(3회 중 다수결)로도 센다
+const majority = tot.filter((i) => i.agree * 2 > i.n).length;
+lines.push(`대본 × 항목 단위(3회 중 다수결이 본인 라벨과 같음): ${majority} / ${tot.length}. 3회 반복은 흔들림을 보려는 것이라 이 숫자가 표본 수에 맞는 집계다`);
 lines.push(``, `## 렌더 문턱 · 품질 등급`, ``, `| 대본 | 렌더: 본인 종합 | 렌더: 본인 항목+규칙 | 렌더: 판정기 | 품질: 본인 종합 | 품질: 본인 항목+규칙 | 품질: 판정기 |`, `|---|---|---|---|---|---|---|`);
 for (const s of scripts) {
   lines.push(`| ${s.slot} | ${s.render.label_overall} | ${s.render.label_rule} | ${s.render.judge.join("·")} | ${s.quality.label_overall} | ${s.quality.label_rule} | ${s.quality.judge.join("·")} |`);
