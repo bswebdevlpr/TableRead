@@ -1,0 +1,15 @@
+{
+  "name": "tableread",
+  "private": true,
+  "type": "module",
+  "description": "쇼츠 대본 품질 판정기",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "judge": "node --no-warnings --env-file=.env src/judge.ts",
+    "checks": "node --no-warnings src/checks-only.ts",
+    "report": "node --no-warnings src/report.ts",
+    "extract": "node --no-warnings src/extract-source.ts"
+  }
+}
