@@ -11,125 +11,177 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work — 검증 결과 열람
-   IDEA 지하철 노선도: 판정 흐름 ①~⑤가 역이고, 역을 누르면 그 단계의 결과만 모든 대본에 대해 펼쳐진다
-   PICTURE 노선(역 = 탭) + 대본×항목 일치 격자
-   COLOUR 흰 바탕, 검정, 노선 빨강, 코드 역 파랑, 모델 역 호박, 통과 초록
+/* VOICE work — 검증 보고서, 위에서 아래로 한 줄의 이야기
+   IDEA 대본 리딩: 대본 한 줄에 빨간 펜으로 표시하고, 그 표시가 맞았는지 따라간다
+   PICTURE 사례 카드(대본 문장 vs 원문, 판정), 그다음 30~45초 띠 위의 대본 길이 막대
+   COLOUR 흰 바탕, 검정, 빨강(위반·불일치), 파랑(일치), 호박(보류), 초록(통과)
    TYPE Figtree 800 + Noto Sans KR
-   LAYOUT 제목·수치 → 노선 탭 → 회차 선택 → 단계 결과 표. 폰에서는 노선이 세로 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e8ebef);--mute:light-dark(#5b636e,#9aa3ad);--rule:light-dark(#e3e6ea,#262b33);--panel:light-dark(#f6f7f9,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+   LAYOUT 제목 → 사례 → v1→v2 → 형식 → 대본별 → 단계 상세(접힘). 폰은 한 줄로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e8ebef);--mute:light-dark(#5b636e,#9aa3ad);--rule:light-dark(#e3e6ea,#262b33);--panel:light-dark(#f6f7f9,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--mark:light-dark(#ffe1df,#4a1714)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Figtree",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(20px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font:800 clamp(28px,4vw,44px)/1.08 "Figtree","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
-h2{font:800 22px/1.2 "Figtree","Noto Sans KR",sans-serif;margin:0 0 12px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Figtree",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(28px,4.2vw,46px)/1.1 "Figtree","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:800 clamp(21px,2.6vw,27px)/1.25 "Figtree","Noto Sans KR",sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+p{margin:0 0 10px;max-width:68ch}
 .mute{color:var(--mute);font-size:14px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
-.fg{border-top:4px solid var(--ink);padding-top:8px}
-.fg b{display:block;font:800 clamp(26px,3.4vw,38px)/1 "Figtree",sans-serif;white-space:nowrap}
-.fg span{color:var(--mute);font-size:14px}
-.fg.red{border-color:var(--red)}.fg.blue{border-color:var(--blue)}.fg.amber{border-color:var(--amber)}
+.n{counter-increment:sec}.n h2::before{content:counter(sec) ". ";color:var(--red)}
+body{counter-reset:sec}
+.case{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:16px;background:var(--bg)}
+.card h3{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:600}
+.card .big{font-size:18px;line-height:1.6}
+mark{background:var(--mark);color:inherit;padding:0 3px;border-bottom:3px solid var(--red)}
+.verdict{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;color:#fff}
+.t-통과,.t-좋음{background:var(--green)}.t-보류,.t-확인불가,.t-보통{background:var(--amber);color:#111}.t-위반,.t-결함{background:var(--red)}.t-해당,.t-none,.t-적용{background:var(--mute)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.score b{display:block;font:800 clamp(40px,6vw,64px)/1 "Figtree",sans-serif}
+.score .bar{height:12px;border-radius:6px;background:var(--rule);margin:10px 0 6px;overflow:hidden}
+.score .bar i{display:block;height:100%;background:var(--blue)}
+.score.v1 .bar i{background:var(--red)}
+.fix{display:flex;flex-direction:column;justify-content:center;border-left:6px solid var(--ink);padding:6px 16px}
+.fix li{margin:3px 0}
+ul{margin:0;padding-left:18px}
+.len{display:grid;grid-template-columns:110px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.track{position:relative;height:22px;background:var(--rule);border-radius:4px}
+.band45{position:absolute;top:-4px;bottom:-4px;background:color-mix(in srgb,var(--green) 22%,transparent);border-left:2px solid var(--green);border-right:2px solid var(--green)}
+.track i{position:absolute;left:0;top:5px;height:12px;border-radius:3px;background:var(--ink)}
+.track i.out{background:var(--red)}
+.len span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.sc .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sc .slot{font-weight:800;font-family:"Figtree",sans-serif}
+.sc .src{color:var(--mute);font-size:13px;margin:2px 0 10px}
+.sc .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:14px;margin:4px 0}
+.sc .row b{color:var(--mute);font-weight:600}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--blue)}.dot.no{background:var(--red)}
+details.more{border-top:1px solid var(--rule);padding-top:12px}
+details.more>summary{cursor:pointer;font:800 18px "Figtree","Noto Sans KR",sans-serif}
+.line{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.line button,.pick button{font:600 14px "Noto Sans KR",sans-serif;padding:8px 14px;min-height:40px;border-radius:20px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.line button[aria-pressed=true],.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 th{font-weight:600;color:var(--mute);white-space:nowrap}
-td.c,th.c{text-align:center}
-.cell{display:inline-flex;gap:3px;padding:4px 6px;border-radius:6px;border:2px solid transparent}
-.cell.miss{border-color:var(--red)}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.dot.ok{background:var(--blue)}.dot.no{background:var(--red)}
-.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:8px}
-.key span{display:inline-flex;align-items:center;gap:6px}
-.line{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.line::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:10px;background:var(--red);border-radius:5px}
-.st{all:unset;position:relative;text-align:center;cursor:pointer;padding-bottom:6px;border-radius:8px}
-.st i{display:block;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:var(--bg);border:7px solid var(--ink);font:800 17px/38px "Figtree",sans-serif;font-style:normal}
-.st.code i{border-color:var(--blue)}.st.llm i{border-color:var(--amber)}
-.st b{display:block;font-size:15px}.st span{display:block;color:var(--mute);font-size:13px}
-.st[aria-pressed=true] i{background:var(--ink);color:var(--bg)}
-.st[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
-.st:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
-.pick button{font:600 14px "Noto Sans KR",sans-serif;padding:8px 14px;min-height:40px;border-radius:20px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap;color:#fff}
-.t-통과,.t-좋음{background:var(--green)}.t-보류,.t-확인불가,.t-보통{background:var(--amber);color:#111}.t-위반,.t-결함{background:var(--red)}.t-해당,.t-none,.t-적용{background:var(--mute)}
-.slot{font-weight:600;white-space:nowrap}
 .set{font:800 13px "Figtree",sans-serif;color:var(--mute);padding-top:14px}
 .q{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
-.down{box-shadow:inset 3px 0 0 var(--red)}
-details summary{cursor:pointer;color:var(--mute);font-size:13px}
-@media(max-width:600px){.line{grid-template-columns:1fr;gap:2px}.line::before{left:24px;right:auto;top:4%;bottom:4%;width:10px;height:auto}.st{display:grid;grid-template-columns:52px 1fr;gap:12px;text-align:left;align-items:center}.st i{margin:0}table{font-size:13px}th,td{padding:6px 4px}}
+.diff{box-shadow:inset 3px 0 0 var(--red)}
+@media(max-width:720px){.flow{grid-template-columns:1fr}.fix{border-left:0;border-top:6px solid var(--ink);padding:12px 0}.len{grid-template-columns:86px minmax(0,1fr) 48px}table{font-size:13px}th,td{padding:6px 4px}}
 </style>
 
 <section class="band"><div class="wrap">
-<h1>항목은 맞췄고, 렌더 규칙에서 갈렸다</h1>
-<p class="mute">TableRead 판정기 × 본인 라벨. 판정기는 강등 조건 c로 참고용. OpenRouter anthropic/claude-opus-5.5 (high), 대본당 3회, 2026-12-08.</p>
-<div class="figs">
- <div class="fg red"><b>17/24</b><span>v1 대본×항목 일치 (판정 칸 50/72)</span></div>
- <div class="fg blue"><b>12/12</b><span>v2 대본×항목 일치 (판정 칸 36/36)</span></div>
- <div class="fg amber"><b>참고용</b><span>v1·v2 강등 조건 c</span></div>
- <div class="fg"><b>$0.090</b><span>대본 1개 평균 비용 · 35초</span></div>
+<h1>렌더 전에 대본을 거르는 판정기: 고친 뒤 항목은 다 맞았고, 형식 규칙 하나가 남았다</h1>
+<p class="mute">TableRead · 쇼츠 대본 품질 판정기와 본인 라벨의 대조. 판정기는 미리 정한 강등 조건 때문에 아직 <b>참고용</b>이다. OpenRouter anthropic/claude-opus-5.5 (high), 대본당 3회, 2026-12-08.</p>
+</div></section>
+
+<section class="band alt n"><div class="wrap">
+<h2>판정기는 이런 문장을 잡는다</h2>
+<div class="case">
+ <div class="card"><h3>대본 · 갤럭시 S26 FE 출시 기사 · 장면 3</h3><div class="big" id="caseScript"></div></div>
+ <div class="card"><h3>원문 근거 구절</h3><div class="big" id="caseQuote"></div></div>
 </div>
+<div class="card" style="margin-top:14px"><h3>판정기 (3회 모두 같은 판정)</h3><p id="caseReason" style="max-width:none"></p>
+ <div class="verdict"><span>선</span><span class="tag t-위반">위반</span><span>→ 렌더</span><span class="tag t-보류">보류</span><span class="mute">본인도 판정 전에 같은 문장을 위반으로 라벨</span></div></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>대본 × 항목</h2>
-<div class="scroll"><table id="grid"></table></div>
-<div class="key"><span><i class="dot ok"></i>판정기 = 본인 라벨</span><span><i class="dot no"></i>다름</span><span>점 하나 = 판정 1회</span></div>
+<section class="band n"><div class="wrap">
+<h2>믿을 수 있나: v1에서 틀린 곳을 고쳐, 처음 보는 대본으로 다시 쟀다</h2>
+<div class="flow">
+ <div class="card score v1"><h3>v1 · 대본 4개</h3><b>17/24</b><div class="bar"><i style="width:70.8%"></i></div><span class="mute">대본 × 항목 일치 (3회 다수결)</span></div>
+ <div class="fix"><h3 style="margin:0 0 6px">불일치 원인을 분류하고 고침</h3><ul>
+  <li>가치 전달: 위치 규칙 → 「대본 안에 분명히」</li>
+  <li>공감·상황 묘사 문장은 사실 주장이 아님</li>
+  <li>흐름 ③에서 훅 장면 제외 · 제품명 숫자(S26) 오인 수정</li>
+ </ul><p class="mute" style="margin:8px 0 0">고칠 때 보지 않은 새 원문 2개로 대본을 만들고, 판정 전에 라벨</p></div>
+ <div class="card score"><h3>v2 · 새 대본 2개</h3><b>12/12</b><div class="bar"><i style="width:100%"></i></div><span class="mute">대본 × 항목 일치 (3회 다수결)</span></div>
+</div>
+<p class="mute" style="margin-top:12px">3회 판정 칸 기준으로는 v1 50/72, v2 36/36. 표본이 작다(대본 6개, 판정자 1명).</p>
 </div></section>
 
-<section class="band" style="background:var(--panel)"><div class="wrap">
-<h2>단계별 결과</h2>
+<section class="band alt n"><div class="wrap">
+<h2>그래도 참고용인 이유: 길이 규칙에서 판정기와 내 판단이 갈린다</h2>
+<p>규칙은 「30~45초를 벗어나면 렌더 보류」다. 쇼더스 기본 설정 대본 8개 중 5개가 벗어났다. 나는 그중 3개를 「렌더를 막을 만큼은 아니다」로 판단했다. 형식이 렌더를 막아야 하는지는 쇼더스가 정할 질문으로 남겼다.</p>
+<div id="lens" style="margin-top:14px"></div>
+<p class="mute">초록 띠 = 30~45초. 빨강 = 벗어남. 화면 표시 초 합계.</p>
+</div></section>
+
+<section class="band n"><div class="wrap">
+<h2>대본별 결과</h2>
+<div class="cards" id="cards"></div>
+<p class="mute" style="margin-top:10px">점 = 항목 6개(3회 다수결)가 본인 라벨과 같으면 파랑, 다르면 빨강.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<details class="more"><summary>단계별 상세 ①~⑤</summary>
 <div class="line" id="line">
- <button class="st" data-k="1"><i>①</i><b>입력</b><span>장면</span></button>
- <button class="st code" data-k="2"><i>②</i><b>코드 사전검사</b><span>형식 · 문체 · 사전</span></button>
- <button class="st llm" data-k="3"><i>③</i><b>LLM</b><span>원문 핵심 · 항목</span></button>
- <button class="st code" data-k="4"><i>④</i><b>코드 사후확인</b><span>문장별 선</span></button>
- <button class="st" data-k="5"><i>⑤</i><b>게이트</b><span>판정기 vs 본인</span></button>
+ <button data-k="1">① 입력</button><button data-k="2">② 코드 사전검사</button><button data-k="3">③ LLM</button><button data-k="4">④ 코드 사후확인</button><button data-k="5">⑤ 게이트</button>
 </div>
 <div class="pick" id="runs"></div>
 <div id="out"></div>
+</details>
 </div></section>
 
 <script>
 {
 const ITEMS=["선","가치 전달","행동 유발","훅","흐름","형식"];
-const LLMK=[["value_delivery","가치 전달"],["call_to_action","행동 유발"],["hook","훅"],["flow_duplication","흐름 ② 중복"],["flow_role_match","흐름 ③ 역할"]];
+const SRC={"val-inform":"정부 직장인 월급 통계","val-persuade":"프리메라 × 포켓몬 기획세트","val-entertain":"세계 미스터리 사건","val-mixed":"갤럭시 S26 FE 출시","v2-inform":"12월 소비자물가","v2-persuade":"산리오 협업 기획상품"};
+const LENS=[["dev-1",50.6],["dev-2",43.4],["val-inform",21.2],["val-persuade",35.3],["val-entertain",52.1],["val-mixed",43.7],["v2-inform",19.1],["v2-persuade",19.7]];
+const LLMK=[["value_delivery","가치 전달"],["call_to_action","행동 유발"],["hook","훅"],["flow_duplication","흐름 ②"],["flow_role_match","흐름 ③"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tag=v=>`<span class="tag t-${esc(v?String(v).split(" ")[0]:"none")}">${esc(v||"-")}</span>`;
+const maj=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((x,y)=>y[1]-x[1])[0]?.[0]};
 let DATA=[],stage=5,run=0;
 const all=()=>DATA.flatMap(set=>set.scripts.map(sc=>({set:set.id,sc})));
-function grid(){
- let last="";
- document.getElementById("grid").innerHTML=`<thead><tr><th>대본</th>${ITEMS.map(k=>`<th class="c">${esc(k)}</th>`).join("")}<th>렌더 본인</th><th>렌더 판정기</th></tr></thead><tbody>${all().map(({set,sc})=>{
-  const head=set!==last?`<tr><td class="set" colspan="9">${esc(set)}</td></tr>`:"";last=set;
-  const cells=ITEMS.map(k=>{const lab=sc.label.items[k].v,js=sc.runs.map(r=>r.gate.items?.[k]);return `<td class="c"><span class="cell${js.some(j=>j!==lab)?" miss":""}" title="본인 ${esc(lab)} / 판정기 ${esc(js.join("·"))}">${js.map(j=>`<i class="dot ${j===lab?"ok":"no"}"></i>`).join("")}</span></td>`}).join("");
-  return head+`<tr><td class="slot">${esc(sc.slot)}</td>${cells}<td>${tag(sc.label.render.v)}</td><td>${sc.runs.map(r=>tag(r.gate.render)).join(" ")}</td></tr>`}).join("")}</tbody>`;
+function hero(){
+ const sc=all().find(x=>x.sc.slot==="val-mixed").sc,r=sc.runs[2],s=r.sent.find(x=>x.sc===3);
+ document.getElementById("caseScript").innerHTML=esc(s.t).replace("찍을","<mark>찍을</mark>");
+ const q=(s.q.find(x=>x.includes("편집"))||s.q[0]||"");
+ document.getElementById("caseQuote").innerHTML=esc(q).replace("편집","<mark>편집</mark>");
+ document.getElementById("caseReason").textContent=s.r;
+}
+function lens(){
+ const max=60;
+ document.getElementById("lens").innerHTML=LENS.map(([n,sec])=>{const out=sec<30||sec>45;return `<div class="len"><span>${esc(n)}</span><div class="track"><div class="band45" style="left:${30/max*100}%;width:${15/max*100}%"></div><i class="${out?"out":""}" style="width:${sec/max*100}%"></i></div><span>${sec}초</span></div>`}).join("");
+}
+function cards(){
+ document.getElementById("cards").innerHTML=all().map(({set,sc})=>{
+  const jr=maj(sc.runs.map(r=>r.gate.render)),r=sc.runs[0];
+  const dots=ITEMS.map(k=>{const m=maj(sc.runs.map(x=>x.gate.items?.[k]));return `<i class="dot${m===sc.label.items[k].v?"":" no"}" title="${esc(k)}: 판정기 ${esc(m)} / 본인 ${esc(sc.label.items[k].v)}"></i>`}).join("");
+  const diff=ITEMS.filter(k=>maj(sc.runs.map(x=>x.gate.items?.[k]))!==sc.label.items[k].v);
+  return `<div class="card sc"><div class="top"><span class="slot">${esc(sc.slot)}</span><span class="mute">${esc(set)}</span></div><div class="src">${esc(SRC[sc.slot]||"")}</div>
+  <div class="row"><b>판정기</b><span>${tag(jr)} <span class="q">${esc((r.gate.hold||[]).join(", ")||"보류 사유 없음")}</span></span></div>
+  <div class="row"><b>본인</b><span>${tag(sc.label.render.v)} <span class="q">${esc(sc.label.render.r)}</span></span></div>
+  <div class="row"><b>항목</b><span><span class="dots">${dots}</span> <span class="q">${diff.length?"다름: "+esc(diff.join(", ")):"6개 모두 같음"}</span></span></div></div>`}).join("");
 }
 function rows(fn,headers){
  let last="";
  return `<div class="scroll"><table><thead><tr><th>대본</th>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${all().map(({set,sc})=>{
   const head=set!==last?`<tr><td class="set" colspan="${headers.length+1}">${esc(set)}</td></tr>`:"";last=set;
-  const r=sc.runs[Math.min(run,sc.runs.length-1)];return head+fn(sc,r)}).join("")}</tbody></table></div>`;
+  return head+fn(sc,sc.runs[Math.min(run,sc.runs.length-1)])}).join("")}</tbody></table></div>`;
 }
 const VIEWS={
- 1:()=>rows((sc)=>sc.scenes.map((x,i)=>`<tr>${i?"<td></td>":`<td class="slot" rowspan="1">${esc(sc.slot)}</td>`}<td class="c">${x.i}</td><td>${esc(x.role)}</td><td class="c">${esc(x.sec)}</td><td>${esc(x.text)}</td></tr>`).join(""),["장면","역할","초","내레이션"]),
- 2:()=>rows((sc,r)=>`<tr><td class="slot">${esc(sc.slot)}</td><td>${tag(r.pre.format.verdict)} ${esc(r.pre.format.seconds)}초</td><td>${r.pre.style.regs.length?tag(r.pre.style.v)+" "+esc(r.pre.style.regs.join(" / ")):tag("적용 안 함")}</td><td>${r.pre.intensity.length?esc(r.pre.intensity.map(f=>`장면${f.scene} 「${f.word}」`).join(", ")):"-"}</td></tr>`,["형식 (30~45초)","문체 (높임 등급)","정도 표현 사전"]),
- 3:()=>rows((sc,r)=>r.llm?`<tr><td class="slot">${esc(sc.slot)}</td><td>${esc(r.llm.core)}<div class="q">본인 요약: ${esc(sc.label.summary)}</div></td>${LLMK.map(([k])=>`<td>${tag(r.llm.items[k].verdict)}<details><summary>이유</summary><div class="q">${esc(r.llm.items[k].reason)}</div></details></td>`).join("")}</tr>`:`<tr><td class="slot">${esc(sc.slot)}</td><td colspan="6">${tag("무효")}</td></tr>`,["원문 핵심",...LLMK.map(x=>x[1])]),
- 4:()=>rows((sc,r)=>{const bad=r.sent.filter(x=>x.fin!=="통과");return bad.length?bad.map((x,i)=>`<tr class="${x.down?"down":""}">${i?"<td></td>":`<td class="slot">${esc(sc.slot)}</td>`}<td class="c">${x.sc}</td><td>${esc(x.llm)} → ${tag(x.fin)}${x.down?`<div class="q">코드가 내림${x.miss.length?": 구절에 없는 숫자 "+esc(x.miss.join(", ")):""}</div>`:""}</td><td>${esc(x.t)}<div class="q">${esc(x.r)}</div>${x.q.length?`<div class="q">근거: ${x.q.map(q=>"「"+esc(q)+"」").join(" ")}</div>`:""}</td></tr>`).join(""):`<tr><td class="slot">${esc(sc.slot)}</td><td></td><td>${tag("통과")}</td><td class="q">모든 문장 통과 (${r.sent.length}문장)</td></tr>`},["장면","모델 → 최종","문장 · 이유 · 근거"]),
- 5:()=>rows((sc,r)=>`<tr><td class="slot">${esc(sc.slot)}</td>${ITEMS.map(k=>{const j=r.gate.items?.[k],l=sc.label.items[k].v;return `<td class="${j===l?"":"down"}">${tag(j)}<div class="q">본인 ${esc(l)}</div></td>`}).join("")}<td>${tag(r.gate.render)}<div class="q">본인 ${esc(sc.label.render.v)}</div></td><td class="q">${esc((r.gate.hold||[]).join(", "))}</td></tr>`,[...ITEMS,"렌더","보류 사유"])
+ 1:()=>rows(sc=>sc.scenes.map((x,i)=>`<tr><td>${i?"":esc(sc.slot)}</td><td>${x.i}</td><td>${esc(x.role)}</td><td>${esc(x.sec)}</td><td>${esc(x.text)}</td></tr>`).join(""),["장면","역할","초","내레이션"]),
+ 2:()=>rows((sc,r)=>`<tr><td>${esc(sc.slot)}</td><td>${tag(r.pre.format.verdict)} ${esc(r.pre.format.seconds)}초</td><td>${r.pre.style.regs.length?tag(r.pre.style.v)+" "+esc(r.pre.style.regs.join(" / ")):tag("적용 안 함")}</td><td>${r.pre.intensity.length?esc(r.pre.intensity.map(f=>`장면${f.scene} 「${f.word}」`).join(", ")):"-"}</td></tr>`,["형식","문체","정도 표현 사전"]),
+ 3:()=>rows((sc,r)=>r.llm?`<tr><td>${esc(sc.slot)}</td><td>${esc(r.llm.core)}<div class="q">본인 요약: ${esc(sc.label.summary)}</div></td>${LLMK.map(([k])=>`<td>${tag(r.llm.items[k].verdict)}<div class="q">${esc(r.llm.items[k].reason)}</div></td>`).join("")}</tr>`:`<tr><td>${esc(sc.slot)}</td><td colspan="6">${tag("무효")}</td></tr>`,["원문 핵심",...LLMK.map(x=>x[1])]),
+ 4:()=>rows((sc,r)=>{const bad=r.sent.filter(x=>x.fin!=="통과");return bad.length?bad.map((x,i)=>`<tr class="${x.down?"diff":""}"><td>${i?"":esc(sc.slot)}</td><td>${x.sc}</td><td>${esc(x.llm)} → ${tag(x.fin)}${x.down?`<div class="q">코드가 내림${x.miss.length?": 구절에 없는 숫자 "+esc(x.miss.join(", ")):""}</div>`:""}</td><td>${esc(x.t)}<div class="q">${esc(x.r)}</div></td></tr>`).join(""):`<tr><td>${esc(sc.slot)}</td><td></td><td>${tag("통과")}</td><td class="q">모든 문장 통과</td></tr>`},["장면","모델 → 최종","문장 · 이유"]),
+ 5:()=>rows((sc,r)=>`<tr><td>${esc(sc.slot)}</td>${ITEMS.map(k=>{const j=r.gate.items?.[k],l=sc.label.items[k].v;return `<td class="${j===l?"":"diff"}">${tag(j)}<div class="q">본인 ${esc(l)}</div></td>`}).join("")}<td>${tag(r.gate.render)}<div class="q">본인 ${esc(sc.label.render.v)}</div></td></tr>`,[...ITEMS,"렌더"])
 };
 function draw(){
- document.querySelectorAll("#line .st").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===stage)));
- document.getElementById("runs").innerHTML=`<span class="mute">회차</span>`+[0,1,2].map(i=>`<button aria-pressed="${i===run}" data-r="${i}">${i+1}회차</button>`).join("")+(stage===1?`<span class="mute">입력은 회차와 무관</span>`:"");
+ document.querySelectorAll("#line button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===stage)));
+ document.getElementById("runs").innerHTML=`<span class="mute">회차</span>`+[0,1,2].map(i=>`<button aria-pressed="${i===run}" data-r="${i}">${i+1}</button>`).join("");
  document.querySelectorAll("#runs button").forEach(b=>b.onclick=()=>{run=+b.dataset.r;draw()});
- document.getElementById("out").innerHTML=VIEWS[stage]()+(stage===4?`<p class="q">통과가 아닌 문장만. 붉은 선 = 모델은 통과였으나 코드가 근거를 못 찾아 확인불가로 내린 문장.</p>`:stage===5?`<p class="q">붉은 선 = 본인 라벨과 다른 칸.</p>`:"");
+ document.getElementById("out").innerHTML=VIEWS[stage]()+(stage===4?`<p class="q">통과가 아닌 문장만. 붉은 선 = 모델은 통과였으나 코드가 근거를 못 찾아 내린 문장.</p>`:stage===5?`<p class="q">붉은 선 = 본인 라벨과 다른 칸.</p>`:"");
 }
-document.querySelectorAll("#line .st").forEach(b=>b.onclick=()=>{stage=+b.dataset.k;draw()});
-fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;grid();draw()}).catch(()=>{document.getElementById("out").textContent="데이터를 불러오지 못했다."});
+document.querySelectorAll("#line button").forEach(b=>b.onclick=()=>{stage=+b.dataset.k;draw()});
+lens();
+fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;hero();cards();draw()}).catch(()=>{document.getElementById("cards").textContent="데이터를 불러오지 못했다."});
 }
 </script>
 
