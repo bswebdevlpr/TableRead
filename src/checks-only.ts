@@ -5,7 +5,11 @@ import { checkFormat, checkStyle, flagIntensity } from "./checks.ts";
 
 for (const path of process.argv.slice(2)) {
   const script = loadScript(path);
-  const source = loadSource(script.slot);
+  // 원문 txt는 저작권 때문에 저장소에 없다. 코드 검사에는 필요 없으므로 없으면 건너뛴다
+  let sourceChars: number | null = null;
+  try {
+    sourceChars = loadSource(script.slot).text.length;
+  } catch {}
   const style = checkStyle(script);
   console.log(
     JSON.stringify(
@@ -15,7 +19,7 @@ for (const path of process.argv.slice(2)) {
         format: checkFormat(script),
         style: { verdict: style.verdict, applicable: style.applicable, registers: style.registers },
         intensity: flagIntensity(script),
-        source_chars: source.text.length,
+        source_chars: sourceChars ?? "원문 txt 없음 (data/private/, 저작권)",
       },
       null,
       2,
