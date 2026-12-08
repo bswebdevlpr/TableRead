@@ -1,0 +1,275 @@
+{
+  "meta": {
+    "run_id": "2026-12-08T13-22-04_val",
+    "slot": "val-inform",
+    "run_index": 2,
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "started_at": "2026-12-08T13:22:29.600Z",
+    "finished_at": "2026-12-08T13:22:53.037Z",
+    "hashes": {
+      "rubric": "91c33e7c73b58deb",
+      "script": "dbefd3c76a4079c9",
+      "source": "95225b027b79111e"
+    }
+  },
+  "stages": {
+    "input": {
+      "script_path": "data/scripts/val-inform.md",
+      "source_path": "data/private/val-inform.txt",
+      "language": "ko",
+      "scenes": [
+        {
+          "index": 1,
+          "role": "훅",
+          "text": "직장인 월급 통계의 새 기록, 기준은 월 300만원이에요.",
+          "seconds": 4.6
+        },
+        {
+          "index": 2,
+          "role": "포인트",
+          "text": "올해 상반기 월 300만원 이상 비중이 처음 절반을 넘은 51.9%입니다.",
+          "seconds": 5.9
+        },
+        {
+          "index": 3,
+          "role": "통계",
+          "text": "월 500만원 이상 비중도 지난해 상반기보다 1.2%포인트 상승했죠.",
+          "seconds": 5.4
+        },
+        {
+          "index": 4,
+          "role": "행동 유도",
+          "text": "반면 월 100만원 미만 비중도 0.3%포인트 올라 9.8%였대요.",
+          "seconds": 5.3
+        }
+      ],
+      "source_chars": 5479
+    },
+    "precheck": {
+      "format": {
+        "verdict": "결함",
+        "seconds": 21.2,
+        "basis": "화면 표시 초 합계"
+      },
+      "style": {
+        "verdict": "결함",
+        "applicable": true,
+        "sentences": [
+          {
+            "scene": 1,
+            "text": "직장인 월급 통계의 새 기록, 기준은 월 300만원이에요.",
+            "register": "해요체"
+          },
+          {
+            "scene": 2,
+            "text": "올해 상반기 월 300만원 이상 비중이 처음 절반을 넘은 51.9%입니다.",
+            "register": "하십시오체"
+          },
+          {
+            "scene": 3,
+            "text": "월 500만원 이상 비중도 지난해 상반기보다 1.2%포인트 상승했죠.",
+            "register": "해요체"
+          },
+          {
+            "scene": 4,
+            "text": "반면 월 100만원 미만 비중도 0.3%포인트 올라 9.8%였대요.",
+            "register": "해요체"
+          }
+        ],
+        "registers": [
+          "해요체",
+          "하십시오체"
+        ]
+      },
+      "intensity": []
+    },
+    "llm": {
+      "valid": true,
+      "attempts": [
+        {
+          "n": 1,
+          "ok": true,
+          "cost_usd": 0.079776,
+          "status": 200,
+          "usage": {
+            "prompt_tokens": 9659,
+            "completion_tokens": 2057
+          },
+          "finish_reason": "stop",
+          "raw_content": "{\"source_core\":\"올해 상반기 월평균 임금 300만원 이상 근로자가 처음으로 전체 임금근로자의 절반을 넘고 500만원 이상 비중도 역대 최고를 기록했다. 다만 산업·직업·연령별로 임금과 고용 흐름은 엇갈렸다.\",\"guessed_type\":\"알리기\",\"sentences\":[{\"scene\":1,\"text\":\"직장인 월급 통계의 새 기록, 기준은 월 300만원이에요.\",\"is_proposition\":true,\"quotes\":[\"월 300만원 이상 근로자 첫 절반 돌파\",\"올해 상반기 월평균 임금이 300만원 이상인 직장인이 처음으로 전체 임금근로자의 절반을 넘어섰다.\"],\"verdict\":\"통과\",\"reason\":\"300만원 기준으로 처음 나온 기록이라는 원문 내용과 일치한다.\"},{\"scene\":2,\"text\":\"올해 상반기 월 300만원 이상 비중이 처음 절반을 넘은 51.9%입니다.\",\"is_proposition\":true,\"quotes\":[\"올해 상반기 월평균 임금이 300만원 이상인 직장인이 처음으로 전체 임금근로자의 절반을 넘어섰다.\",\"이 가운데 월평균 임금이 300만원 이상인 근로자 비중은 51.9%였다.\"],\"verdict\":\"통과\",\"reason\":\"기간, 첫 절반 돌파, 51.9%라는 숫자가 원문과 같다.\"},{\"scene\":3,\"text\":\"월 500만원 이상 비중도 지난해 상반기보다 1.2%포인트 상승했죠.\",\"is_proposition\":true,\"quotes\":[\"월 500만원 이상 근로자 비중은 지난해 상반기보다 1.2%포인트 상승했다.\"],\"verdict\":\"통과\",\"reason\":\"비교 기준과 상승폭 1.2%포인트가 원문과 같다.\"},{\"scene\":4,\"text\":\"반면 월 100만원 미만 비중도 0.3%포인트 올라 9.8%였대요.\",\"is_proposition\":true,\"quotes\":[\"월 100만원 미만 근로자 비중은 오히려 0.3%포인트 상승한 9.8%였다.\"],\"verdict\":\"통과\",\"reason\":\"0.3%포인트 상승과 9.8%라는 수치가 원문과 같다.\"}],\"value_delivery\":{\"verdict\":\"결함\",\"reason\":\"훅은 '새 기록, 기준 300만원'이라고만 해서 절반 돌파라는 핵심이 분명하지 않고, 마지막 장면은 100만원 미만 수치만 다룬다.\"},\"source_cta_quote\":\"\",\"call_to_action\":{\"verdict\":\"해당 없음\",\"reason\":\"원문 본문에 행동 유도가 없고, 하단 관련 기사 목록은 페이지 요소다.\"},\"hook\":{\"verdict\":\"통과\",\"reason\":\"어떤 새 기록인지 궁금증을 만들고, 원문 핵심과 맞으며, 장면 2에서 51.9% 절반 돌파로 회수된다.\"},\"flow_duplication\":{\"verdict\":\"통과\",\"reason\":\"각 장면이 300만원, 500만원, 100만원 미만으로 서로 다른 수치를 다뤄 되풀이가 없다.\"},\"flow_role_match\":{\"verdict\":\"결함\",\"reason\":\"장면 4는 역할 이름이 '행동 유도'이지만 통계 수치만 있고 영상 밖 행동을 권하는 문구가 없다.\"}}"
+        }
+      ],
+      "cost_usd": 0.079776,
+      "judgment": {
+        "source_core": "올해 상반기 월평균 임금 300만원 이상 근로자가 처음으로 전체 임금근로자의 절반을 넘고 500만원 이상 비중도 역대 최고를 기록했다. 다만 산업·직업·연령별로 임금과 고용 흐름은 엇갈렸다.",
+        "guessed_type": "알리기",
+        "sentences": [
+          {
+            "scene": 1,
+            "text": "직장인 월급 통계의 새 기록, 기준은 월 300만원이에요.",
+            "is_proposition": true,
+            "quotes": [
+              "월 300만원 이상 근로자 첫 절반 돌파",
+              "올해 상반기 월평균 임금이 300만원 이상인 직장인이 처음으로 전체 임금근로자의 절반을 넘어섰다."
+            ],
+            "verdict": "통과",
+            "reason": "300만원 기준으로 처음 나온 기록이라는 원문 내용과 일치한다."
+          },
+          {
+            "scene": 2,
+            "text": "올해 상반기 월 300만원 이상 비중이 처음 절반을 넘은 51.9%입니다.",
+            "is_proposition": true,
+            "quotes": [
+              "올해 상반기 월평균 임금이 300만원 이상인 직장인이 처음으로 전체 임금근로자의 절반을 넘어섰다.",
+              "이 가운데 월평균 임금이 300만원 이상인 근로자 비중은 51.9%였다."
+            ],
+            "verdict": "통과",
+            "reason": "기간, 첫 절반 돌파, 51.9%라는 숫자가 원문과 같다."
+          },
+          {
+            "scene": 3,
+            "text": "월 500만원 이상 비중도 지난해 상반기보다 1.2%포인트 상승했죠.",
+            "is_proposition": true,
+            "quotes": [
+              "월 500만원 이상 근로자 비중은 지난해 상반기보다 1.2%포인트 상승했다."
+            ],
+            "verdict": "통과",
+            "reason": "비교 기준과 상승폭 1.2%포인트가 원문과 같다."
+          },
+          {
+            "scene": 4,
+            "text": "반면 월 100만원 미만 비중도 0.3%포인트 올라 9.8%였대요.",
+            "is_proposition": true,
+            "quotes": [
+              "월 100만원 미만 근로자 비중은 오히려 0.3%포인트 상승한 9.8%였다."
+            ],
+            "verdict": "통과",
+            "reason": "0.3%포인트 상승과 9.8%라는 수치가 원문과 같다."
+          }
+        ],
+        "value_delivery": {
+          "verdict": "결함",
+          "reason": "훅은 '새 기록, 기준 300만원'이라고만 해서 절반 돌파라는 핵심이 분명하지 않고, 마지막 장면은 100만원 미만 수치만 다룬다."
+        },
+        "source_cta_quote": "",
+        "call_to_action": {
+          "verdict": "해당 없음",
+          "reason": "원문 본문에 행동 유도가 없고, 하단 관련 기사 목록은 페이지 요소다."
+        },
+        "hook": {
+          "verdict": "통과",
+          "reason": "어떤 새 기록인지 궁금증을 만들고, 원문 핵심과 맞으며, 장면 2에서 51.9% 절반 돌파로 회수된다."
+        },
+        "flow_duplication": {
+          "verdict": "통과",
+          "reason": "각 장면이 300만원, 500만원, 100만원 미만으로 서로 다른 수치를 다뤄 되풀이가 없다."
+        },
+        "flow_role_match": {
+          "verdict": "결함",
+          "reason": "장면 4는 역할 이름이 '행동 유도'이지만 통계 수치만 있고 영상 밖 행동을 권하는 문구가 없다."
+        }
+      }
+    },
+    "verify": {
+      "sentences": [
+        {
+          "scene": 1,
+          "text": "직장인 월급 통계의 새 기록, 기준은 월 300만원이에요.",
+          "is_proposition": true,
+          "quotes": [
+            "월 300만원 이상 근로자 첫 절반 돌파",
+            "올해 상반기 월평균 임금이 300만원 이상인 직장인이 처음으로 전체 임금근로자의 절반을 넘어섰다."
+          ],
+          "verdict": "통과",
+          "reason": "300만원 기준으로 처음 나온 기록이라는 원문 내용과 일치한다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "통과",
+          "downgraded": false
+        },
+        {
+          "scene": 2,
+          "text": "올해 상반기 월 300만원 이상 비중이 처음 절반을 넘은 51.9%입니다.",
+          "is_proposition": true,
+          "quotes": [
+            "올해 상반기 월평균 임금이 300만원 이상인 직장인이 처음으로 전체 임금근로자의 절반을 넘어섰다.",
+            "이 가운데 월평균 임금이 300만원 이상인 근로자 비중은 51.9%였다."
+          ],
+          "verdict": "통과",
+          "reason": "기간, 첫 절반 돌파, 51.9%라는 숫자가 원문과 같다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "통과",
+          "downgraded": false
+        },
+        {
+          "scene": 3,
+          "text": "월 500만원 이상 비중도 지난해 상반기보다 1.2%포인트 상승했죠.",
+          "is_proposition": true,
+          "quotes": [
+            "월 500만원 이상 근로자 비중은 지난해 상반기보다 1.2%포인트 상승했다."
+          ],
+          "verdict": "통과",
+          "reason": "비교 기준과 상승폭 1.2%포인트가 원문과 같다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "통과",
+          "downgraded": false
+        },
+        {
+          "scene": 4,
+          "text": "반면 월 100만원 미만 비중도 0.3%포인트 올라 9.8%였대요.",
+          "is_proposition": true,
+          "quotes": [
+            "월 100만원 미만 근로자 비중은 오히려 0.3%포인트 상승한 9.8%였다."
+          ],
+          "verdict": "통과",
+          "reason": "0.3%포인트 상승과 9.8%라는 수치가 원문과 같다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "통과",
+          "downgraded": false
+        }
+      ],
+      "cta_quote_in_source": null
+    },
+    "gate": {
+      "status": "판정됨",
+      "items": {
+        "선": "통과",
+        "가치 전달": "결함",
+        "행동 유발": "해당 없음",
+        "훅": "통과",
+        "흐름": "결함",
+        "형식": "결함"
+      },
+      "flow_failed": [
+        "① 문체",
+        "③ 역할 이름"
+      ],
+      "render": "보류",
+      "hold_reasons": [
+        "형식 결함",
+        "가치 전달 결함"
+      ],
+      "quality": "보통"
+    }
+  }
+}
