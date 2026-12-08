@@ -13,7 +13,8 @@ export type Script = {
 
 // 쇼더스 기본 형식에 나온 역할 이름. 화면 복사본에서 장면 경계로 쓴다.
 const ROLES = new Set(["훅", "포인트", "통계", "행동 유도", "본문", "인용", "수치", "마무리"]);
-const UI_LINES = new Set(["읽는 법", "확정 준비", "되돌리기", "처음 상태로"]);
+// 화면 복사본에 섞이는 쇼더스 화면 문구. 「여기에 섹션 추가」는 v2-inform 복사본에서 발견 (D-019)
+const UI_LINES = new Set(["읽는 법", "확정 준비", "되돌리기", "처음 상태로", "여기에 섹션 추가"]);
 
 export function loadScript(path: string): Script {
   const raw = readFileSync(path, "utf8");
