@@ -77,45 +77,45 @@ th{font-weight:600;color:var(--mute);white-space:nowrap}
 </style>
 
 <section class="band"><div class="wrap">
-<h1>렌더 전에 대본을 거르는 판정기: 고친 뒤 항목은 다 맞았고, 형식 규칙 하나가 남았다</h1>
-<p class="mute">TableRead · 쇼츠 대본 품질 판정기와 본인 라벨의 대조. 판정기는 미리 정한 강등 조건 때문에 아직 <b>참고용</b>이다. OpenRouter anthropic/claude-opus-5.5 (high), 대본당 3회, 2026-12-08.</p>
+<h1>렌더 전 대본 판정기: 고친 뒤 항목 전부 일치, 형식 규칙 하나 남음</h1>
+<p class="mute">TableRead · 쇼츠 대본 품질 판정기와 본인 라벨 대조. 미리 정한 강등 조건에 따라 현재 <b>참고용</b>. OpenRouter anthropic/claude-opus-5.5 (high), 대본당 3회, 2026-12-08.</p>
 </div></section>
 
 <section class="band alt n"><div class="wrap">
-<h2>판정기는 이런 문장을 잡는다</h2>
+<h2>판정기가 잡는 문장</h2>
 <div class="case">
  <div class="card"><h3>대본 · 갤럭시 S26 FE 출시 기사 · 장면 3</h3><div class="big" id="caseScript"></div></div>
  <div class="card"><h3>원문 근거 구절</h3><div class="big" id="caseQuote"></div></div>
 </div>
-<div class="card" style="margin-top:14px"><h3>판정기 (3회 모두 같은 판정)</h3><p id="caseReason" style="max-width:none"></p>
- <div class="verdict"><span>선</span><span class="tag t-위반">위반</span><span>→ 렌더</span><span class="tag t-보류">보류</span><span class="mute">본인도 판정 전에 같은 문장을 위반으로 라벨</span></div></div>
+<div class="card" style="margin-top:14px"><h3>판정기 판단 (3회 동일)</h3><p id="caseReason" style="max-width:none"></p>
+ <div class="verdict"><span>선</span><span class="tag t-위반">위반</span><span>→ 렌더</span><span class="tag t-보류">보류</span><span class="mute">본인 라벨(판정 전 작성)도 같은 문장 위반</span></div></div>
 </div></section>
 
 <section class="band n"><div class="wrap">
-<h2>믿을 수 있나: v1에서 틀린 곳을 고쳐, 처음 보는 대본으로 다시 쟀다</h2>
+<h2>신뢰도: v1 불일치 수정 후 새 대본으로 재검증</h2>
 <div class="flow">
  <div class="card score v1"><h3>v1 · 대본 4개</h3><b>17/24</b><div class="bar"><i style="width:70.8%"></i></div><span class="mute">대본 × 항목 일치 (3회 다수결)</span></div>
- <div class="fix"><h3 style="margin:0 0 6px">불일치 원인을 분류하고 고침</h3><ul>
+ <div class="fix"><h3 style="margin:0 0 6px">불일치 원인 분류 후 수정</h3><ul>
   <li>가치 전달: 위치 규칙 → 「대본 안에 분명히」</li>
-  <li>공감·상황 묘사 문장은 사실 주장이 아님</li>
+  <li>공감·상황 묘사 문장: 사실 주장에서 제외</li>
   <li>흐름 ③에서 훅 장면 제외 · 제품명 숫자(S26) 오인 수정</li>
- </ul><p class="mute" style="margin:8px 0 0">고칠 때 보지 않은 새 원문 2개로 대본을 만들고, 판정 전에 라벨</p></div>
+ </ul><p class="mute" style="margin:8px 0 0">고칠 때 보지 않은 새 원문 2개 · 판정 전 라벨</p></div>
  <div class="card score"><h3>v2 · 새 대본 2개</h3><b>12/12</b><div class="bar"><i style="width:100%"></i></div><span class="mute">대본 × 항목 일치 (3회 다수결)</span></div>
 </div>
-<p class="mute" style="margin-top:12px">3회 판정 칸 기준으로는 v1 50/72, v2 36/36. 표본이 작다(대본 6개, 판정자 1명).</p>
+<p class="mute" style="margin-top:12px">3회 판정 칸 기준 v1 50/72, v2 36/36. 표본: 대본 6개, 판정자 1명.</p>
 </div></section>
 
 <section class="band alt n"><div class="wrap">
-<h2>그래도 참고용인 이유: 길이 규칙에서 판정기와 내 판단이 갈린다</h2>
-<p>규칙은 「30~45초를 벗어나면 렌더 보류」다. 쇼더스 기본 설정 대본 8개 중 5개가 벗어났다. 나는 그중 3개를 「렌더를 막을 만큼은 아니다」로 판단했다. 형식이 렌더를 막아야 하는지는 쇼더스가 정할 질문으로 남겼다.</p>
+<h2>참고용인 이유: 길이 규칙에서 판정기와 본인 판단 불일치</h2>
+<p>규칙은 「30~45초를 벗어나면 렌더 보류」입니다. 쇼더스 기본 설정 대본 8개 중 5개가 이 범위를 벗어났고, 저는 그중 3개를 「렌더를 막을 만큼은 아니다」로 판단했습니다. 형식 결함이 렌더를 막아야 하는지는 쇼더스가 정할 질문으로 남겼습니다.</p>
 <div id="lens" style="margin-top:14px"></div>
-<p class="mute">초록 띠 = 30~45초. 빨강 = 벗어남. 화면 표시 초 합계.</p>
+<p class="mute">초록 띠: 30~45초 · 빨강: 범위 밖 · 화면 표시 초 합계</p>
 </div></section>
 
 <section class="band n"><div class="wrap">
 <h2>대본별 결과</h2>
 <div class="cards" id="cards"></div>
-<p class="mute" style="margin-top:10px">점 = 항목 6개(3회 다수결)가 본인 라벨과 같으면 파랑, 다르면 빨강.</p>
+<p class="mute" style="margin-top:10px">점: 항목 6개(3회 다수결) · 파랑 본인 라벨과 같음 · 빨강 다름</p>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -177,11 +177,11 @@ function draw(){
  document.querySelectorAll("#line button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===stage)));
  document.getElementById("runs").innerHTML=`<span class="mute">회차</span>`+[0,1,2].map(i=>`<button aria-pressed="${i===run}" data-r="${i}">${i+1}</button>`).join("");
  document.querySelectorAll("#runs button").forEach(b=>b.onclick=()=>{run=+b.dataset.r;draw()});
- document.getElementById("out").innerHTML=VIEWS[stage]()+(stage===4?`<p class="q">통과가 아닌 문장만. 붉은 선 = 모델은 통과였으나 코드가 근거를 못 찾아 내린 문장.</p>`:stage===5?`<p class="q">붉은 선 = 본인 라벨과 다른 칸.</p>`:"");
+ document.getElementById("out").innerHTML=VIEWS[stage]()+(stage===4?`<p class="q">통과가 아닌 문장만 표시 · 붉은 선: 모델 통과 → 코드가 근거를 못 찾아 확인불가로 내린 문장</p>`:stage===5?`<p class="q">붉은 선: 본인 라벨과 다른 칸</p>`:"");
 }
 document.querySelectorAll("#line button").forEach(b=>b.onclick=()=>{stage=+b.dataset.k;draw()});
 lens();
-fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;hero();cards();draw()}).catch(()=>{document.getElementById("cards").textContent="데이터를 불러오지 못했다."});
+fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;hero();cards();draw()}).catch(()=>{document.getElementById("cards").textContent="데이터를 불러오지 못했습니다."});
 }
 </script>
 
