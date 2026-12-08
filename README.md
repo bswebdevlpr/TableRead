@@ -10,6 +10,18 @@
 | 비용 · 시간 | 대본 1개 판정에 평균 $0.090, 35초 (검증 판정 18회 실측) |
 | 결과 보기 | [판정 결과 페이지](https://claude.ai/artifact/9TFASfoQdBzXHHTEu7s85f) (저장소 사본: [site/](site/), `npx serve site`) · [검증 문서](docs/validation.md) |
 
+## 읽는 순서
+
+| 궁금한 것 | 볼 곳 |
+|---|---|
+| 직접 돌려 보기 | [3분 실행](#3분-실행), `src/` |
+| 무엇을 좋은 대본으로 보나 | [좋은 대본의 기준](#좋은-대본의-기준은-좋은-쇼츠에서-내려왔습니다), [prompts/judge.md](prompts/judge.md) 용어 정의 |
+| 어떻게 판정하나, 무엇을 버렸나 | [코드와 모델의 자리](#무엇을-코드가-무엇을-모델이-보는가), [판정 결과 형태](#판정-결과는-점수가-아니라-통과보류입니다) |
+| 판정기를 믿어도 되나 | [검증](#검증-v1은-참고용으로-강등됐습니다), [docs/validation.md](docs/validation.md), [결과 페이지](https://claude.ai/artifact/9TFASfoQdBzXHHTEu7s85f) |
+| 어떤 순서로 무엇을 정하고 바꿨나 | [docs/decisions.md](docs/decisions.md) (맨 위 색인), [판단이 바뀐 자리](#판단이-바뀐-자리), 시간 배분 [CLAUDE.md §6](CLAUDE.md) |
+| 시간은 얼마나 썼나 | [docs/time-log.md](docs/time-log.md) (세 세션 합계 459분) |
+| 아직 못 한 것 | [docs/remaining.md](docs/remaining.md) |
+
 ## 대본 하나, 판정기가 한 말
 
 갤럭시 S26 FE 출시 기사로 쇼더스가 만든 대본의 세 번째 장면입니다.
