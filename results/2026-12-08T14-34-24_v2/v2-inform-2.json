@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "run_id": "2026-12-08T14-34-24_v2",
+    "slot": "v2-inform",
+    "run_index": 2,
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "started_at": "2026-12-08T14:34:55.844Z",
+    "finished_at": "2026-12-08T14:35:23.097Z",
+    "hashes": {
+      "rubric": "5f3f32e664b234a0",
+      "script": "b98452821e2fa539",
+      "source": "e59588e2e7e2eb24"
+    }
+  },
+  "stages": {
+    "input": {
+      "script_path": "data/scripts/v2-inform.md",
+      "source_path": "data/private/v2-inform.txt",
+      "language": "ko",
+      "scenes": [
+        {
+          "index": 1,
+          "role": "훅",
+          "text": "물가 오름폭은 줄어드는데, 석유류 가격은 가파른 오름세예요.",
+          "seconds": 4.7
+        },
+        {
+          "index": 2,
+          "role": "포인트",
+          "text": "12월 소비자물가는 1년 전보다 2.3% 올랐습니다.",
+          "seconds": 4.1
+        },
+        {
+          "index": 3,
+          "role": "포인트",
+          "text": "농축수산물은 4.1%, 석유류는 6.1% 올라 물가를 밀어 올렸죠.",
+          "seconds": 5.3
+        },
+        {
+          "index": 4,
+          "role": "행동 유도",
+          "text": "올해 연간 소비자물가는 2.1% 올라 5년 만에 가장 낮았어요.",
+          "seconds": 5
+        }
+      ],
+      "source_chars": 1312
+    },
+    "precheck": {
+      "format": {
+        "verdict": "결함",
+        "seconds": 19.1,
+        "basis": "화면 표시 초 합계"
+      },
+      "style": {
+        "verdict": "결함",
+        "applicable": true,
+        "sentences": [
+          {
+            "scene": 1,
+            "text": "물가 오름폭은 줄어드는데, 석유류 가격은 가파른 오름세예요.",
+            "register": "해요체"
+          },
+          {
+            "scene": 2,
+            "text": "12월 소비자물가는 1년 전보다 2.3% 올랐습니다.",
+            "register": "하십시오체"
+          },
+          {
+            "scene": 3,
+            "text": "농축수산물은 4.1%, 석유류는 6.1% 올라 물가를 밀어 올렸죠.",
+            "register": "해요체"
+          },
+          {
+            "scene": 4,
+            "text": "올해 연간 소비자물가는 2.1% 올라 5년 만에 가장 낮았어요.",
+            "register": "해요체"
+          }
+        ],
+        "registers": [
+          "해요체",
+          "하십시오체"
+        ]
+      },
+      "intensity": []
+    },
+    "llm": {
+      "valid": true,
+      "attempts": [
+        {
+          "n": 1,
+          "ok": true,
+          "cost_usd": 0.070116,
+          "status": 200,
+          "usage": {
+            "prompt_tokens": 5969,
+            "completion_tokens": 2312
+          },
+          "finish_reason": "stop",
+          "raw_content": "{\"source_core\":\"12월 소비자물가가 석유류·농축수산물 오름세로 2.3% 올랐고, 올해 연간 소비자물가 상승률은 2.1%를 기록했다는 것.\",\"guessed_type\":\"알리기\",\"sentences\":[{\"scene\":1,\"text\":\"물가 오름폭은 줄어드는데, 석유류 가격은 가파른 오름세예요.\",\"is_proposition\":true,\"quotes\":[\"석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라\"],\"verdict\":\"위반\",\"reason\":\"원문은 '오름세'라고만 했는데 '가파른'이라는 정도 표현을 더했고, '물가 오름폭이 줄어든다'는 원문에 없는 주장을 덧붙였다.\"},{\"scene\":2,\"text\":\"12월 소비자물가는 1년 전보다 2.3% 올랐습니다.\",\"is_proposition\":true,\"quotes\":[\"석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라\"],\"verdict\":\"통과\",\"reason\":\"12월 소비자물가 2.3% 상승이 원문과 같다. '1년 전보다'는 원문에 명시되지 않았으나 통상적 기준이라 모순되지 않는다.\"},{\"scene\":3,\"text\":\"농축수산물은 4.1%, 석유류는 6.1% 올라 물가를 밀어 올렸죠.\",\"is_proposition\":true,\"quotes\":[\"석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라\"],\"verdict\":\"확인불가\",\"reason\":\"석유류·농축수산물 오름세가 물가를 올렸다는 점은 원문에 있으나 4.1%, 6.1%라는 숫자는 원문에 없다.\"},{\"scene\":4,\"text\":\"올해 연간 소비자물가는 2.1% 올라 5년 만에 가장 낮았어요.\",\"is_proposition\":true,\"quotes\":[\"올해 기준 소비자물가 상승률은 2.1% 기록\"],\"verdict\":\"확인불가\",\"reason\":\"연간 2.1%는 원문과 같으나 '5년 만에 가장 낮았다'는 희소성 주장은 원문에 근거가 없다.\"}],\"value_delivery\":{\"verdict\":\"통과\",\"reason\":\"12월 물가 2.3% 상승과 석유류·농축수산물 오름세, 연간 2.1%라는 원문 핵심이 대본에 분명히 진술된다.\"},\"source_cta_quote\":\"\",\"call_to_action\":{\"verdict\":\"해당 없음\",\"reason\":\"원문 본문에 행동 유도가 없다.\"},\"hook\":{\"verdict\":\"통과\",\"reason\":\"석유류 오름세라는 원문 핵심과 맞고 장면 3에서 회수되나, '오름폭 감소' 부분은 근거가 약해 애매하다.\"},\"flow_duplication\":{\"verdict\":\"통과\",\"reason\":\"각 장면이 서로 다른 내용(12월 상승률, 품목별 상승, 연간 상승률)을 다룬다.\"},\"flow_role_match\":{\"verdict\":\"결함\",\"reason\":\"장면 4의 역할 이름은 '행동 유도'인데 연간 물가 정보만 있고 행동 유도 문구가 없다.\"}}"
+        }
+      ],
+      "cost_usd": 0.070116,
+      "judgment": {
+        "source_core": "12월 소비자물가가 석유류·농축수산물 오름세로 2.3% 올랐고, 올해 연간 소비자물가 상승률은 2.1%를 기록했다는 것.",
+        "guessed_type": "알리기",
+        "sentences": [
+          {
+            "scene": 1,
+            "text": "물가 오름폭은 줄어드는데, 석유류 가격은 가파른 오름세예요.",
+            "is_proposition": true,
+            "quotes": [
+              "석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라"
+            ],
+            "verdict": "위반",
+            "reason": "원문은 '오름세'라고만 했는데 '가파른'이라는 정도 표현을 더했고, '물가 오름폭이 줄어든다'는 원문에 없는 주장을 덧붙였다."
+          },
+          {
+            "scene": 2,
+            "text": "12월 소비자물가는 1년 전보다 2.3% 올랐습니다.",
+            "is_proposition": true,
+            "quotes": [
+              "석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라"
+            ],
+            "verdict": "통과",
+            "reason": "12월 소비자물가 2.3% 상승이 원문과 같다. '1년 전보다'는 원문에 명시되지 않았으나 통상적 기준이라 모순되지 않는다."
+          },
+          {
+            "scene": 3,
+            "text": "농축수산물은 4.1%, 석유류는 6.1% 올라 물가를 밀어 올렸죠.",
+            "is_proposition": true,
+            "quotes": [
+              "석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라"
+            ],
+            "verdict": "확인불가",
+            "reason": "석유류·농축수산물 오름세가 물가를 올렸다는 점은 원문에 있으나 4.1%, 6.1%라는 숫자는 원문에 없다."
+          },
+          {
+            "scene": 4,
+            "text": "올해 연간 소비자물가는 2.1% 올라 5년 만에 가장 낮았어요.",
+            "is_proposition": true,
+            "quotes": [
+              "올해 기준 소비자물가 상승률은 2.1% 기록"
+            ],
+            "verdict": "확인불가",
+            "reason": "연간 2.1%는 원문과 같으나 '5년 만에 가장 낮았다'는 희소성 주장은 원문에 근거가 없다."
+          }
+        ],
+        "value_delivery": {
+          "verdict": "통과",
+          "reason": "12월 물가 2.3% 상승과 석유류·농축수산물 오름세, 연간 2.1%라는 원문 핵심이 대본에 분명히 진술된다."
+        },
+        "source_cta_quote": "",
+        "call_to_action": {
+          "verdict": "해당 없음",
+          "reason": "원문 본문에 행동 유도가 없다."
+        },
+        "hook": {
+          "verdict": "통과",
+          "reason": "석유류 오름세라는 원문 핵심과 맞고 장면 3에서 회수되나, '오름폭 감소' 부분은 근거가 약해 애매하다."
+        },
+        "flow_duplication": {
+          "verdict": "통과",
+          "reason": "각 장면이 서로 다른 내용(12월 상승률, 품목별 상승, 연간 상승률)을 다룬다."
+        },
+        "flow_role_match": {
+          "verdict": "결함",
+          "reason": "장면 4의 역할 이름은 '행동 유도'인데 연간 물가 정보만 있고 행동 유도 문구가 없다."
+        }
+      }
+    },
+    "verify": {
+      "sentences": [
+        {
+          "scene": 1,
+          "text": "물가 오름폭은 줄어드는데, 석유류 가격은 가파른 오름세예요.",
+          "is_proposition": true,
+          "quotes": [
+            "석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라"
+          ],
+          "verdict": "위반",
+          "reason": "원문은 '오름세'라고만 했는데 '가파른'이라는 정도 표현을 더했고, '물가 오름폭이 줄어든다'는 원문에 없는 주장을 덧붙였다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "위반",
+          "downgraded": false
+        },
+        {
+          "scene": 2,
+          "text": "12월 소비자물가는 1년 전보다 2.3% 올랐습니다.",
+          "is_proposition": true,
+          "quotes": [
+            "석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라"
+          ],
+          "verdict": "통과",
+          "reason": "12월 소비자물가 2.3% 상승이 원문과 같다. '1년 전보다'는 원문에 명시되지 않았으나 통상적 기준이라 모순되지 않는다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [
+              "1"
+            ],
+            "ok": false
+          },
+          "final": "확인불가",
+          "downgraded": true
+        },
+        {
+          "scene": 3,
+          "text": "농축수산물은 4.1%, 석유류는 6.1% 올라 물가를 밀어 올렸죠.",
+          "is_proposition": true,
+          "quotes": [
+            "석유류·농축수산물 오름세에 12월 소비자물가 2.3% 올라"
+          ],
+          "verdict": "확인불가",
+          "reason": "석유류·농축수산물 오름세가 물가를 올렸다는 점은 원문에 있으나 4.1%, 6.1%라는 숫자는 원문에 없다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [
+              "4.1",
+              "6.1"
+            ],
+            "ok": false
+          },
+          "final": "확인불가",
+          "downgraded": false
+        },
+        {
+          "scene": 4,
+          "text": "올해 연간 소비자물가는 2.1% 올라 5년 만에 가장 낮았어요.",
+          "is_proposition": true,
+          "quotes": [
+            "올해 기준 소비자물가 상승률은 2.1% 기록"
+          ],
+          "verdict": "확인불가",
+          "reason": "연간 2.1%는 원문과 같으나 '5년 만에 가장 낮았다'는 희소성 주장은 원문에 근거가 없다.",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [
+              "5"
+            ],
+            "ok": false
+          },
+          "final": "확인불가",
+          "downgraded": false
+        }
+      ],
+      "cta_quote_in_source": null
+    },
+    "gate": {
+      "status": "판정됨",
+      "items": {
+        "선": "위반",
+        "가치 전달": "통과",
+        "행동 유발": "해당 없음",
+        "훅": "통과",
+        "흐름": "결함",
+        "형식": "결함"
+      },
+      "flow_failed": [
+        "① 문체",
+        "③ 역할 이름"
+      ],
+      "render": "보류",
+      "hold_reasons": [
+        "선 위반",
+        "형식 결함"
+      ],
+      "quality": "보통"
+    }
+  }
+}

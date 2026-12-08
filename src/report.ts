@@ -1,6 +1,6 @@
 // 5단계: 판정 결과(results/<runId>/*.json)와 본인 라벨(data/labels/*.md)을 대조한다 (D-005·D-016).
 // 사용: npm run report -- results/<runId>
-// 출력: <runId>/report.json (결과 페이지용), docs/validation-table.md (문서용). 숫자는 이 스크립트가 결과 파일에서 다시 계산한다.
+// 출력: <runId>/report.json (결과 페이지용), docs/validation-table-<label>.md (문서용). 숫자는 이 스크립트가 결과 파일에서 다시 계산한다.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const dir = process.argv[2];
@@ -129,5 +129,8 @@ lines.push(`- a (본인 보류 → 판정기 통과): 종합 기준 ${report.dem
 lines.push(`- b (본인이 짚은 선 위반을 놓침): ${b} (대상: ${report.demotion.b_scripts.join(", ") || "없음"})`);
 lines.push(`- c (본인 통과 → 판정기 전부 보류): 종합 기준 ${report.demotion.by_label_overall.c} (본인 통과: ${report.demotion.by_label_overall.pass_labeled.join(", ") || "없음"}) / 항목+규칙 기준 ${report.demotion.by_label_rule.c} (본인 통과: ${report.demotion.by_label_rule.pass_labeled.join(", ") || "없음"})`);
 lines.push(`- d (3회 판정에서 렌더가 갈림): ${d}`);
-writeFileSync("docs/validation-table.md", lines.join("\n") + "\n");
+// 실행마다 따로 남긴다 (v1 표를 v2가 덮어쓴 일이 있었다, D-019)
+const label = dir.replace(/\/$/, "").split("_").pop();
+const tablePath = `docs/validation-table-${label}.md`;
+writeFileSync(tablePath, lines.join("\n") + "\n");
 console.log(lines.join("\n"));

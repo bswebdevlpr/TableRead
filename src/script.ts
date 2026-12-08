@@ -77,8 +77,13 @@ export function htmlToText(html: string): string {
   const blocks = [...cleaned.matchAll(/<(p|h1|h2|h3|h4|li|blockquote)[^>]*>([\s\S]*?)<\/\1>/gi)]
     .map((m) => decode(m[2].replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim())
     .filter((t) => t.length >= 15);
+  // 본문을 <p> 없이 <br>로 나누는 페이지가 있다 (v2-inform 노컷뉴스, D-019).
+  // <br>로 나뉜 긴 줄도 뽑는다. 메뉴 같은 짧은 줄은 길이로 거른다
+  const brLines = [...cleaned.matchAll(/<br\s*\/?>([^<]{40,})/gi)]
+    .map((m) => decode(m[1]).replace(/\s+/g, " ").trim())
+    .filter((t) => t.length >= 40);
   // 같은 문단이 여러 번 나오는 페이지가 있다 (요약 박스 등)
-  return [...new Set(blocks)].join("\n");
+  return [...new Set([...blocks, ...brLines])].join("\n");
 }
 
 export function normalize(s: string): string {
