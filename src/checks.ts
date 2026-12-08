@@ -18,7 +18,7 @@ export function checkFormat(script: Script) {
 // 문체: 장면 사이에서 높임 등급이 바뀌면 결함. 문장 종류 변화는 허용, 따옴표 안은 제외 (D-010 흐름 ①)
 type Register = "해요체" | "하십시오체" | "반말" | "판별 불가";
 
-function registerOf(sentence: string): Register {
+export function registerOf(sentence: string): Register {
   const s = sentence.replace(/[\s.!?…~]+$/u, "");
   if (/(요)$/u.test(s) || /죠$/u.test(s)) return "해요체";
   if (/(니다|니까|십시오|시오)$/u.test(s)) return "하십시오체";
@@ -59,8 +59,15 @@ export function verifyQuote(sourceText: string, sentence: string, quotes: string
   const present = quotes.filter((q) => q.trim().length > 0);
   const notInSource = present.filter((q) => !src.includes(normalize(q)));
   const inSource = present.length > 0 && notInSource.length === 0;
-  const nums = (sentence.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ""));
-  const quoteDigits = present.join(" ").replace(/,/g, "");
-  const missingNumbers = nums.filter((n) => !quoteDigits.includes(n));
+  // 영문자 바로 뒤에 붙은 숫자(제품명 「S26」 등)는 수치 주장으로 세지 않는다 (D-018)
+  const nums = numbersIn(sentence);
+  // 숫자 단위로 비교한다. 문자열 포함으로 보면 「5」가 「53」 안에서 맞았다고 나온다 (D-018 단위 사례에서 발견)
+  const quoteNums = new Set(present.flatMap(numbersIn));
+  const missingNumbers = nums.filter((n) => !quoteNums.has(n));
   return { inSource, notInSource, missingNumbers, ok: inSource && missingNumbers.length === 0 };
+}
+
+// 수치 주장으로 셀 숫자. 영문자 바로 뒤에 붙은 숫자(제품명 「S26」 등)는 세지 않는다 (D-018)
+function numbersIn(text: string): string[] {
+  return (text.match(/(?<![A-Za-z\d.,])\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ""));
 }

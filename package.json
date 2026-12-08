@@ -10,6 +10,7 @@
     "judge": "node --no-warnings --env-file=.env src/judge.ts",
     "checks": "node --no-warnings src/checks-only.ts",
     "report": "node --no-warnings src/report.ts",
-    "extract": "node --no-warnings src/extract-source.ts"
+    "extract": "node --no-warnings src/extract-source.ts",
+    "test": "node --no-warnings --test test/checks.test.ts"
   }
 }
