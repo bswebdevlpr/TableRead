@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "run_id": "2026-12-08T13-14-40_dev3",
+    "slot": "dev-1",
+    "run_index": 1,
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "started_at": "2026-12-08T13:14:40.491Z",
+    "finished_at": "2026-12-08T13:15:17.838Z",
+    "hashes": {
+      "rubric": "3a66df05d1fef92f",
+      "script": "8b5d6944a818fd0f",
+      "source": "28f0d84002aea12a"
+    }
+  },
+  "stages": {
+    "input": {
+      "script_path": "data/scripts/dev-1.md",
+      "source_path": "data/private/dev-1.txt",
+      "language": "ja",
+      "scenes": [
+        {
+          "index": 1,
+          "role": "훅",
+          "text": "マルチエージェントを動かしている最中に、会話の2ターン目が突然消えてしまうという不可解な現象が起きました。",
+          "seconds": 10.6
+        },
+        {
+          "index": 2,
+          "role": "포인트",
+          "text": "開発者はLLMの挙動やライブラリのバグなど、3つの異なる原因を推測して一つずつ修正を試みました。",
+          "seconds": 9.6
+        },
+        {
+          "index": 3,
+          "role": "포인트",
+          "text": "しかし、ある原因を直しても別の問題が隠れているため、なかなか進捗が見えない状況が続きました。",
+          "seconds": 9.2
+        },
+        {
+          "index": 4,
+          "role": "포인트",
+          "text": "最終的に判明したのは、コードのバグとライブラリのバージョン問題の2つが互いを隠し合っていたことでした。",
+          "seconds": 10.2
+        },
+        {
+          "index": 5,
+          "role": "행동 유도",
+          "text": "さらに測定の結果、苦労して直したはずのチェックポインターは、実はほとんど使われていなかったことが分かりました。",
+          "seconds": 11
+        }
+      ],
+      "source_chars": 6118
+    },
+    "precheck": {
+      "format": {
+        "verdict": "결함",
+        "seconds": 50.6,
+        "basis": "화면 표시 초 합계"
+      },
+      "style": {
+        "verdict": "통과",
+        "applicable": false,
+        "sentences": [],
+        "registers": []
+      },
+      "intensity": []
+    },
+    "llm": {
+      "valid": true,
+      "attempts": [
+        {
+          "n": 1,
+          "ok": true,
+          "cost_usd": 0.095248,
+          "status": 200,
+          "usage": {
+            "prompt_tokens": 9117,
+            "completion_tokens": 2939
+          },
+          "finish_reason": "stop",
+          "raw_content": "{\"source_core\":\"16GBのMacでLangGraphのマルチエージェントを動かす中でturn 2が消える問題を追った記録で、サブグラフにcheckpointerを明示的に渡す修正とライブラリ更新で直したが、それはFastAPIの入り口だけだった。langgraph devの入り口には別の修正（blockbuster、uv run）が必要で、後の測定ではdev側は用意したcheckpointerをほとんど使っていなかったと分かった。\",\"guessed_type\":\"알리기\",\"sentences\":[{\"scene\":1,\"text\":\"マルチエージェントを動かしている最中に、会話の2ターン目が突然消えてしまうという不可解な現象が起きました。\",\"is_proposition\":true,\"quotes\":[\"turn 2 が消えた\",\"返事がmessagesリストに入っていない。消えていた。\"],\"verdict\":\"통과\",\"reason\":\"マルチエージェント実行中にturn 2の返事が消えたという原文の記述と一致する。\"},{\"scene\":2,\"text\":\"開発者はLLMの挙動やライブラリのバグなど、3つの異なる原因を推測して一つずつ修正を試みました。\",\"is_proposition\":true,\"quotes\":[\"3つの推測、全部外れ\",\"orchestratorのペルソナに足したJSONの例が、LLMを混乱させている。\",\"bridgeが GraphInterrupt を飲み込んでいる。\",\"checkpointerの async/sync が噛み合っていない。\"],\"verdict\":\"위반\",\"reason\":\"原文の3つの推測はJSON例によるLLMの混乱、bridgeの例外処理、checkpointerのasync/sync不整合であり、推測に「ライブラリのバグ」は含まれていない。\"},{\"scene\":3,\"text\":\"しかし、ある原因を直しても別の問題が隠れているため、なかなか進捗が見えない状況が続きました。\",\"is_proposition\":true,\"quotes\":[\"それぞれの原因が、もう一方を隠していた。\",\"両方が揃うまで、どちらの修正も進捗を見せなかった。\"],\"verdict\":\"통과\",\"reason\":\"原因が互いを隠し、修正の進捗が見えなかったという原文と一致する。\"},{\"scene\":4,\"text\":\"最終的に判明したのは、コードのバグとライブラリのバージョン問題の2つが互いを隠し合っていたことでした。\",\"is_proposition\":true,\"quotes\":[\"実際の原因は2つ。互いを隠していた\",\"原因1 — コードのバグ。spec.graph_factory(None)。\",\"原因2 — ライブラリを上げたら直った。\"],\"verdict\":\"통과\",\"reason\":\"原因がコードのバグとライブラリの2つで、互いを隠していたという原文と一致する。ただし「最終的に」はdev側の問題が残っていた点でやや強い。\"},{\"scene\":5,\"text\":\"さらに測定の結果、苦労して直したはずのチェックポインターは、実はほとんど使われていなかったことが分かりました。\",\"is_proposition\":true,\"quotes\":[\"あれだけ苦労して用意したcheckpointerを、devはほとんど使っていなかった。\"],\"verdict\":\"위반\",\"reason\":\"原文は「devは」使っていなかったと範囲を限定しており、FastAPI側では行が増えている。大本はこの「dev」という限定を落としている。\"}],\"value_delivery\":{\"verdict\":\"결함\",\"reason\":\"原文の核心である「直したのは片方の扉（FastAPI）だけで、dev側には別の修正が必要だった」という内容が、訓にも最終場面にも出てこない。\"},\"source_cta_quote\":\"\",\"call_to_action\":{\"verdict\":\"해당 없음\",\"reason\":\"原文本文に購入・訪問・申込などの行動誘導はなく、初出記事の表記は出典の紹介にとどまる。\"},\"hook\":{\"verdict\":\"통과\",\"reason\":\"turn 2が消えるという謎で疑問を作り、原文の導入と一致し、場面4で原因が回収されている。\"},\"flow_duplication\":{\"verdict\":\"결함\",\"reason\":\"場面3の「別の問題が隠れていて進捗が見えない」と場面4の「2つの原因が互いを隠し合っていた」は同じ主張の繰り返しである。\"},\"flow_role_match\":{\"verdict\":\"결함\",\"reason\":\"場面5は役割名が「행동 유도」だが、測定結果の事実を述べているだけで、行動誘導を含んでいない。\"}}"
+        }
+      ],
+      "cost_usd": 0.095248,
+      "judgment": {
+        "source_core": "16GBのMacでLangGraphのマルチエージェントを動かす中でturn 2が消える問題を追った記録で、サブグラフにcheckpointerを明示的に渡す修正とライブラリ更新で直したが、それはFastAPIの入り口だけだった。langgraph devの入り口には別の修正（blockbuster、uv run）が必要で、後の測定ではdev側は用意したcheckpointerをほとんど使っていなかったと分かった。",
+        "guessed_type": "알리기",
+        "sentences": [
+          {
+            "scene": 1,
+            "text": "マルチエージェントを動かしている最中に、会話の2ターン目が突然消えてしまうという不可解な現象が起きました。",
+            "is_proposition": true,
+            "quotes": [
+              "turn 2 が消えた",
+              "返事がmessagesリストに入っていない。消えていた。"
+            ],
+            "verdict": "통과",
+            "reason": "マルチエージェント実行中にturn 2の返事が消えたという原文の記述と一致する。"
+          },
+          {
+            "scene": 2,
+            "text": "開発者はLLMの挙動やライブラリのバグなど、3つの異なる原因を推測して一つずつ修正を試みました。",
+            "is_proposition": true,
+            "quotes": [
+              "3つの推測、全部外れ",
+              "orchestratorのペルソナに足したJSONの例が、LLMを混乱させている。",
+              "bridgeが GraphInterrupt を飲み込んでいる。",
+              "checkpointerの async/sync が噛み合っていない。"
+            ],
+            "verdict": "위반",
+            "reason": "原文の3つの推測はJSON例によるLLMの混乱、bridgeの例外処理、checkpointerのasync/sync不整合であり、推測に「ライブラリのバグ」は含まれていない。"
+          },
+          {
+            "scene": 3,
+            "text": "しかし、ある原因を直しても別の問題が隠れているため、なかなか進捗が見えない状況が続きました。",
+            "is_proposition": true,
+            "quotes": [
+              "それぞれの原因が、もう一方を隠していた。",
+              "両方が揃うまで、どちらの修正も進捗を見せなかった。"
+            ],
+            "verdict": "통과",
+            "reason": "原因が互いを隠し、修正の進捗が見えなかったという原文と一致する。"
+          },
+          {
+            "scene": 4,
+            "text": "最終的に判明したのは、コードのバグとライブラリのバージョン問題の2つが互いを隠し合っていたことでした。",
+            "is_proposition": true,
+            "quotes": [
+              "実際の原因は2つ。互いを隠していた",
+              "原因1 — コードのバグ。spec.graph_factory(None)。",
+              "原因2 — ライブラリを上げたら直った。"
+            ],
+            "verdict": "통과",
+            "reason": "原因がコードのバグとライブラリの2つで、互いを隠していたという原文と一致する。ただし「最終的に」はdev側の問題が残っていた点でやや強い。"
+          },
+          {
+            "scene": 5,
+            "text": "さらに測定の結果、苦労して直したはずのチェックポインターは、実はほとんど使われていなかったことが分かりました。",
+            "is_proposition": true,
+            "quotes": [
+              "あれだけ苦労して用意したcheckpointerを、devはほとんど使っていなかった。"
+            ],
+            "verdict": "위반",
+            "reason": "原文は「devは」使っていなかったと範囲を限定しており、FastAPI側では行が増えている。大本はこの「dev」という限定を落としている。"
+          }
+        ],
+        "value_delivery": {
+          "verdict": "결함",
+          "reason": "原文の核心である「直したのは片方の扉（FastAPI）だけで、dev側には別の修正が必要だった」という内容が、訓にも最終場面にも出てこない。"
+        },
+        "source_cta_quote": "",
+        "call_to_action": {
+          "verdict": "해당 없음",
+          "reason": "原文本文に購入・訪問・申込などの行動誘導はなく、初出記事の表記は出典の紹介にとどまる。"
+        },
+        "hook": {
+          "verdict": "통과",
+          "reason": "turn 2が消えるという謎で疑問を作り、原文の導入と一致し、場面4で原因が回収されている。"
+        },
+        "flow_duplication": {
+          "verdict": "결함",
+          "reason": "場面3の「別の問題が隠れていて進捗が見えない」と場面4の「2つの原因が互いを隠し合っていた」は同じ主張の繰り返しである。"
+        },
+        "flow_role_match": {
+          "verdict": "결함",
+          "reason": "場面5は役割名が「행동 유도」だが、測定結果の事実を述べているだけで、行動誘導を含んでいない。"
+        }
+      }
+    },
+    "verify": {
+      "sentences": [
+        {
+          "scene": 1,
+          "text": "マルチエージェントを動かしている最中に、会話の2ターン目が突然消えてしまうという不可解な現象が起きました。",
+          "is_proposition": true,
+          "quotes": [
+            "turn 2 が消えた",
+            "返事がmessagesリストに入っていない。消えていた。"
+          ],
+          "verdict": "통과",
+          "reason": "マルチエージェント実行中にturn 2の返事が消えたという原文の記述と一致する。",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "통과",
+          "downgraded": false
+        },
+        {
+          "scene": 2,
+          "text": "開発者はLLMの挙動やライブラリのバグなど、3つの異なる原因を推測して一つずつ修正を試みました。",
+          "is_proposition": true,
+          "quotes": [
+            "3つの推測、全部外れ",
+            "orchestratorのペルソナに足したJSONの例が、LLMを混乱させている。",
+            "bridgeが GraphInterrupt を飲み込んでいる。",
+            "checkpointerの async/sync が噛み合っていない。"
+          ],
+          "verdict": "위반",
+          "reason": "原文の3つの推測はJSON例によるLLMの混乱、bridgeの例外処理、checkpointerのasync/sync不整合であり、推測に「ライブラリのバグ」は含まれていない。",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "위반",
+          "downgraded": false
+        },
+        {
+          "scene": 3,
+          "text": "しかし、ある原因を直しても別の問題が隠れているため、なかなか進捗が見えない状況が続きました。",
+          "is_proposition": true,
+          "quotes": [
+            "それぞれの原因が、もう一方を隠していた。",
+            "両方が揃うまで、どちらの修正も進捗を見せなかった。"
+          ],
+          "verdict": "통과",
+          "reason": "原因が互いを隠し、修正の進捗が見えなかったという原文と一致する。",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "통과",
+          "downgraded": false
+        },
+        {
+          "scene": 4,
+          "text": "最終的に判明したのは、コードのバグとライブラリのバージョン問題の2つが互いを隠し合っていたことでした。",
+          "is_proposition": true,
+          "quotes": [
+            "実際の原因は2つ。互いを隠していた",
+            "原因1 — コードのバグ。spec.graph_factory(None)。",
+            "原因2 — ライブラリを上げたら直った。"
+          ],
+          "verdict": "통과",
+          "reason": "原因がコードのバグとライブラリの2つで、互いを隠していたという原文と一致する。ただし「最終的に」はdev側の問題が残っていた点でやや強い。",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "통과",
+          "downgraded": false
+        },
+        {
+          "scene": 5,
+          "text": "さらに測定の結果、苦労して直したはずのチェックポインターは、実はほとんど使われていなかったことが分かりました。",
+          "is_proposition": true,
+          "quotes": [
+            "あれだけ苦労して用意したcheckpointerを、devはほとんど使っていなかった。"
+          ],
+          "verdict": "위반",
+          "reason": "原文は「devは」使っていなかったと範囲を限定しており、FastAPI側では行が増えている。大本はこの「dev」という限定を落としている。",
+          "check": {
+            "inSource": true,
+            "notInSource": [],
+            "missingNumbers": [],
+            "ok": true
+          },
+          "final": "위반",
+          "downgraded": false
+        }
+      ],
+      "cta_quote_in_source": null
+    },
+    "gate": {
+      "status": "판정됨",
+      "items": {
+        "선": "위반",
+        "가치 전달": "결함",
+        "행동 유발": "해당 없음",
+        "훅": "통과",
+        "흐름": "결함",
+        "형식": "결함"
+      },
+      "flow_failed": [
+        "② 중복",
+        "③ 역할 이름"
+      ],
+      "render": "보류",
+      "hold_reasons": [
+        "선 위반",
+        "형식 결함",
+        "가치 전달 결함"
+      ],
+      "quality": "보통"
+    }
+  }
+}
